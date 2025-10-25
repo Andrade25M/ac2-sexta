@@ -1,0 +1,35 @@
+<div class="container">
+  <h2>Lista de Tarefas</h2>
+  <a routerLink="/">Cadastrar Nova Tarefa</a>
+
+  <div class="contadores">
+    <span>Total: {{ contadores.total }}</span>
+    <span>Concluídas: {{ contadores.concluidas }}</span>
+    <span>Pendentes: {{ contadores.pendentes }}</span>
+  </div>
+
+  <div *ngIf="contadores.total === 0" class="empty-message">
+    <p>Nenhuma tarefa cadastrada</p>
+  </div>
+
+  <ul>
+    <li *ngFor="let t of tarefas"
+        [class.nova-tarefa]="!t.concluida && !t.removida"
+        [class.tarefa-concluida]="t.concluida && !t.removida"
+        [style.display]="t.removida ? 'none' : 'flex'">
+      <span>
+        {{ t.titulo }} — Prazo: {{ t.prazo }}
+      </span>
+      <div class="acoes">
+        <button (click)="concluir(t.id)" class="btn-concluir">
+          {{ t.concluida ? 'Desfazer' : 'Concluir' }}
+        </button>
+        <button (click)="remover(t.id)" class="btn-remover">Remover</button>
+      </div>
+    </li>
+  </ul>
+
+  <div class="container-botoes">
+    <a routerLink="/" class="btn-voltar">Voltar ao Cadastro</a>
+  </div>
+</div>

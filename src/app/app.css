@@ -1,0 +1,10 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f8f8f8;
+}
+
+.conteudo-principal {
+  margin: 0 auto;
+  width: 80%;
+  max-width: 800px;
+}
